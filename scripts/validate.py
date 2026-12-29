@@ -74,6 +74,7 @@ V2_PUBLIC_PROFILES = {"aggregate", "named-public"}
 V2_CONTROLLED_PROFILES = {"masked", "raw"}
 V2_POLICY_KEYS = {"access_class", "public_payload", "source_replay"}
 V2_AGGREGATE_DATA = {"population", "measurements", "coverage", "missingness"}
+V2_AGGREGATE_DATA_OPTIONAL = {"observation_match"}
 V2_NAMED_PUBLIC_DATA = {
     "project",
     "authority",
@@ -82,6 +83,14 @@ V2_NAMED_PUBLIC_DATA = {
     "coverage",
     "missingness",
 }
+V2_NAMED_PUBLIC_DATA_OPTIONAL = {"observation_match"}
+OBSERVATION_MATCH_VALUES = frozenset(
+    {
+        "matches_practice",
+        "partial_mismatch",
+        "team_workflow_driven",
+    }
+)
 V2_PROJECT_KEYS = {"provider", "host", "project_id", "project_path"}
 V2_AUTHORITY_KEYS = {"accounts"}
 V2_AUTHORITY_ACCOUNT_KEYS = {
@@ -183,8 +192,14 @@ HIGH_CONFIDENCE_TOKEN_RE = re.compile(
 # in one coordinated change; a silent drift fails that job.
 # ---------------------------------------------------------------------------
 TRANSFORMATION_SPEC_DIGESTS = {
-    "aggregate": "sha256:3e26e0a71411d954e8459b8ae09b14e4b9a6dd6e0433858b5042db0760425366",
-    "named-public": "sha256:099512050e0d8208c931cfaa81369ec305a87846f6573e51bdcdbb625b88c6c6",
+    "aggregate": [
+        "sha256:3e26e0a71411d954e8459b8ae09b14e4b9a6dd6e0433858b5042db0760425366",
+        "sha256:72d2285b646c64d74d40791d8cd7b7bd019bb1e496169bb590f98d04e3f371f7",
+    ],
+    "named-public": [
+        "sha256:099512050e0d8208c931cfaa81369ec305a87846f6573e51bdcdbb625b88c6c6",
+        "sha256:391e13f8ad8645e19b72c80e6492e48f42e353867f7a1d0e48e25807362e5738",
+    ],
 }
 SOURCE_REPLAY_BY_PROFILE = {
     "aggregate": "unavailable_from_public_payload",
@@ -203,12 +218,14 @@ MEASUREMENT_SECTIONS = frozenset(
     {
         "activity",
         "attribution",
+        "change_granularity",
         "change_rhythm",
         "context_profile",
         "coordination_profile",
         "event_observation",
         "event_rhythm",
         "experience",
+        "rework",
         "role_lens",
         "role_profile",
         "surface_profile",
@@ -309,6 +326,8 @@ if _ALLOWLISTS.get("transformation_spec_digests") != TRANSFORMATION_SPEC_DIGESTS
     raise RuntimeError("intake allowlist profile digests drifted from validator")
 if _ALLOWLISTS.get("source_replay_by_profile") != SOURCE_REPLAY_BY_PROFILE:
     raise RuntimeError("intake allowlist source-replay policy drifted from validator")
+if _ALLOWLISTS.get("observation_match_values") != sorted(OBSERVATION_MATCH_VALUES):
+    raise RuntimeError("intake allowlist observation_match values drifted from validator")
 _named_allowlist = _ALLOWLISTS.get("named_public")
 if not isinstance(_named_allowlist, dict) or _named_allowlist != {
     "authority_basis": NAMED_AUTHORITY_BASIS,
@@ -759,10 +778,10 @@ def _validate_v2(payload: dict, label: str) -> None:
     if not _is_str(receipt) or not RECEIPT_RE.fullmatch(str(receipt)):
         fail(f"{label}: provenance_receipt_id must be an opaque receipt id")
     digest = payload.get("transformation_spec_digest")
-    expected_digest = TRANSFORMATION_SPEC_DIGESTS.get(str(profile))
-    if digest != expected_digest:
+    expected_digests = TRANSFORMATION_SPEC_DIGESTS.get(str(profile), [])
+    if digest not in expected_digests:
         fail(
-            f"{label}: transformation_spec_digest must equal the {profile!r} "
+            f"{label}: transformation_spec_digest must equal a registered {profile!r} "
             "digest emitted by the grift CLI transformer"
         )
     policy = payload.get("policy")
@@ -782,20 +801,34 @@ def _validate_v2(payload: dict, label: str) -> None:
         fail(f"{label}: v2 data must be an object")
         return
     if profile == "aggregate":
-        if set(data) != V2_AGGREGATE_DATA:
+        data_keys = set(data)
+        if not V2_AGGREGATE_DATA.issubset(data_keys) or (
+            data_keys - (V2_AGGREGATE_DATA | V2_AGGREGATE_DATA_OPTIONAL)
+        ):
             fail(
-                f"{label}: aggregate data keys must be exactly "
-                f"{sorted(V2_AGGREGATE_DATA)} (no actor rows, repo/remote/OIDs, timestamps)"
+                f"{label}: aggregate data keys must be "
+                f"{sorted(V2_AGGREGATE_DATA)} (plus optional {sorted(V2_AGGREGATE_DATA_OPTIONAL)}; "
+                "no actor rows, repo/remote/OIDs, timestamps)"
             )
             return
         _validate_aggregate_population(data.get("population"), label)
     else:
-        if set(data) != V2_NAMED_PUBLIC_DATA:
+        data_keys = set(data)
+        if not V2_NAMED_PUBLIC_DATA.issubset(data_keys) or (
+            data_keys - (V2_NAMED_PUBLIC_DATA | V2_NAMED_PUBLIC_DATA_OPTIONAL)
+        ):
             fail(
-                f"{label}: named-public data keys must be exactly {sorted(V2_NAMED_PUBLIC_DATA)}"
+                f"{label}: named-public data keys must be {sorted(V2_NAMED_PUBLIC_DATA)} "
+                f"(plus optional {sorted(V2_NAMED_PUBLIC_DATA_OPTIONAL)})"
             )
             return
         _validate_named_public(data, label)
+    if "observation_match" in data:
+        match_val = data.get("observation_match")
+        if not isinstance(match_val, str) or match_val not in OBSERVATION_MATCH_VALUES:
+            fail(
+                f"{label}: observation_match must be one of {sorted(OBSERVATION_MATCH_VALUES)}"
+            )
     _validate_aggregate_measurements(data.get("measurements"), label)
     _validate_aggregate_coverage(data.get("coverage"), label)
     _validate_aggregate_missingness(data.get("missingness"), label)

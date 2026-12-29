@@ -1,0 +1,550 @@
+{
+  "contribution_schema": "tep-contribution-v2",
+  "privacy_profile": "aggregate",
+  "door": "public-pr",
+  "purpose": "TEP Report 集計と参照分布 vNext",
+  "provenance_receipt_id": "receipt_tbbngzsa5y77fdpkcp47ywvpri",
+  "transformation_spec_digest": "sha256:72d2285b646c64d74d40791d8cd7b7bd019bb1e496169bb590f98d04e3f371f7",
+  "policy": {
+    "access_class": "public",
+    "public_payload": true,
+    "source_replay": "unavailable_from_public_payload"
+  },
+  "data": {
+    "population": {
+      "n": 1,
+      "denominator": 3
+    },
+    "measurements": {
+      "activity": {
+        "active_days": {
+          "kind": "observed",
+          "unit": "days",
+          "value_bucket": "1-4"
+        },
+        "active_days_13w": {
+          "kind": "observed",
+          "unit": "days",
+          "value_bucket": "1-4"
+        },
+        "commits_per_active_day": {
+          "kind": "observed",
+          "value_bucket": "1-4"
+        },
+        "commits_per_active_day_median": {
+          "kind": "observed",
+          "sample_size_bucket": "1-4",
+          "value_bucket": "1-4"
+        },
+        "repo_active_days": {
+          "kind": "observed",
+          "unit": "days",
+          "value_bucket": "1-4"
+        },
+        "repo_commits": {
+          "kind": "observed",
+          "unit": "commits",
+          "value_bucket": "1-4"
+        },
+        "repo_human_nonmerge_commits": {
+          "kind": "observed",
+          "unit": "commits",
+          "value_bucket": "1-4"
+        }
+      },
+      "attribution": {
+        "attributed_commit_count_bucket": "1-4",
+        "attribution_coverage": {
+          "kind": "observed",
+          "sample_size_bucket": "1-4",
+          "unit": "ratio",
+          "value_bucket": "90-100%"
+        },
+        "attribution_human_including_merges_bucket": "1-4",
+        "attribution_unresolved_commit_count_bucket": "0",
+        "bot": {
+          "kind": "observed",
+          "unit": "commits",
+          "value_bucket": "0"
+        },
+        "bot_count_bucket": "0",
+        "coauthored_count_bucket": "0",
+        "human_commit_count_bucket": "1-4",
+        "merge_count_bucket": "0",
+        "observed_actor_count_bucket": "1-4",
+        "origin_unresolved_commit_count_bucket": "1-4",
+        "public_join": {
+          "account_conflict_count_bucket": "0",
+          "ambiguous_bucket": "0",
+          "commit_login_count_bucket": "1-4",
+          "fetched_login_count_bucket": "1-4",
+          "matched_bucket": "1-4",
+          "public_handle_actors_bucket": "1-4",
+          "unmatched_bucket": "0"
+        },
+        "repo_human_nonmerge_commits_bucket": "1-4",
+        "unresolved_commit_count_bucket": "0"
+      },
+      "context_profile": {
+        "active_days_180d": {
+          "kind": "observed",
+          "unit": "days",
+          "value_bucket": "1-4"
+        },
+        "actor_turnover": {
+          "kind": "observed"
+        },
+        "analysis_scope": "repo",
+        "collaboration_class": {
+          "kind": "observed"
+        },
+        "conventional_commit_share": {
+          "kind": "observed",
+          "unit": "ratio",
+          "value_bucket": "00-10%"
+        },
+        "days_since_last_human_commit": {
+          "kind": "observed",
+          "unit": "days",
+          "value_bucket": "0"
+        },
+        "dependency_manifests": {
+          "kind": "observed"
+        },
+        "docs_share": {
+          "kind": "observed",
+          "unit": "ratio",
+          "value_bucket": "00-10%"
+        },
+        "issue_link_density": {
+          "kind": "observed",
+          "unit": "ratio",
+          "value_bucket": "00-10%"
+        },
+        "kind": "observed",
+        "language_composition": {
+          "kind": "observed"
+        },
+        "lifecycle_stage": {
+          "kind": "observed"
+        },
+        "monorepo_markers": {
+          "kind": "observed"
+        },
+        "pr_flow_share": {
+          "kind": "observed",
+          "unit": "ratio",
+          "value_bucket": "00-10%"
+        },
+        "release_cadence": {
+          "kind": "observed"
+        },
+        "repo_age_days": {
+          "kind": "observed",
+          "unit": "days",
+          "value_bucket": "0"
+        },
+        "resolved_human_actors": {
+          "kind": "observed",
+          "value_bucket": "1-4"
+        },
+        "scale": {
+          "active_span_days": {
+            "kind": "observed",
+            "unit": "days",
+            "value_bucket": "0"
+          },
+          "first_commit": {
+            "kind": "observed"
+          },
+          "human_commits": {
+            "kind": "observed",
+            "unit": "commits",
+            "value_bucket": "1-4"
+          },
+          "kind": "observed",
+          "last_commit": {
+            "kind": "observed"
+          },
+          "top_level_dirs": {
+            "kind": "observed"
+          }
+        },
+        "test_file_ratio": {
+          "kind": "observed",
+          "unit": "ratio",
+          "value_bucket": "00-10%"
+        },
+        "top_actor_share": {
+          "kind": "observed",
+          "unit": "ratio",
+          "value_bucket": "90-100%"
+        }
+      },
+      "surface_profile": {
+        "ambiguous_count_bucket": "0",
+        "classification_basis": "path_pattern_and_extension_heuristic",
+        "cross_surface_cochange": {
+          "kind": "observed",
+          "unit": "commit-pairs"
+        },
+        "kind": "observed",
+        "module_breadth": {
+          "kind": "observed",
+          "sample_size_bucket": "1-4",
+          "value_bucket": "0"
+        },
+        "population_bucket": "1-4",
+        "sample_size_bucket": "1-4",
+        "surface_commit_counts": {
+          "kind": "observed",
+          "unit": "commits",
+          "value_buckets": {
+            "backend": "0",
+            "ci_cd": "0",
+            "config": "0",
+            "data": "0",
+            "docs": "0",
+            "frontend": "0",
+            "generated_vendor": "0",
+            "observability": "0",
+            "other": "1-4",
+            "platform": "0",
+            "test": "0"
+          }
+        },
+        "surface_commit_share": {
+          "kind": "not_observed",
+          "population_bucket": "1-4"
+        },
+        "surface_file_counts": {
+          "kind": "observed",
+          "sample_size_bucket": "1-4",
+          "unit": "file-changes",
+          "value_buckets": {
+            "backend": "0",
+            "ci_cd": "0",
+            "config": "0",
+            "data": "0",
+            "docs": "0",
+            "frontend": "0",
+            "generated_vendor": "0",
+            "observability": "0",
+            "other": "1-4",
+            "platform": "0",
+            "test": "0"
+          }
+        },
+        "surface_file_share": {
+          "kind": "not_observed",
+          "population_bucket": "1-4",
+          "unit": "ratio"
+        },
+        "surface_line_counts": {
+          "kind": "observed",
+          "sample_size_bucket": "5-19",
+          "unit": "lines",
+          "value_buckets": {
+            "backend": "0",
+            "ci_cd": "0",
+            "config": "0",
+            "data": "0",
+            "docs": "0",
+            "frontend": "0",
+            "generated_vendor": "0",
+            "observability": "0",
+            "other": "5-19",
+            "platform": "0",
+            "test": "0"
+          }
+        },
+        "top_module_share": {
+          "kind": "not_observed"
+        },
+        "unclassified_count_bucket": "1-4",
+        "unit": "profile"
+      },
+      "change_rhythm": {
+        "active_days_180d": {
+          "kind": "observed",
+          "sample_size_bucket": "1-4",
+          "unit": "days",
+          "value_bucket": "1-4"
+        },
+        "burst_share_le_2d": {
+          "kind": "not_observed"
+        },
+        "history_outside_window_commit_count": {
+          "kind": "observed",
+          "unit": "commits",
+          "value_bucket": "0"
+        },
+        "interval_sample_size": {
+          "kind": "observed",
+          "value_bucket": "1-4"
+        },
+        "kind": "observed",
+        "long_gap_share_ge_30d": {
+          "kind": "not_observed"
+        },
+        "median_gap_days": {
+          "kind": "not_observed"
+        },
+        "p90_gap_days": {
+          "kind": "not_observed"
+        },
+        "sample_size_bucket": "1-4",
+        "unit": "profile",
+        "window_days_bucket": "100-499",
+        "window_population_bucket": "1-4"
+      },
+      "verification_profile": {
+        "kind": "not_observed"
+      },
+      "coordination_profile": {
+        "git": {
+          "issue_link_count": {
+            "kind": "observed",
+            "unit": "commits",
+            "value_bucket": "0"
+          },
+          "issue_link_share": {
+            "count_bucket": "0",
+            "kind": "not_observed",
+            "population_bucket": "1-4"
+          },
+          "kind": "observed",
+          "merge_commit_count": {
+            "kind": "observed",
+            "unit": "commits",
+            "value_bucket": "0"
+          },
+          "unit": "profile"
+        },
+        "kind": "observed",
+        "review": {
+          "kind": "not_observed"
+        },
+        "sample_size_bucket": "1-4",
+        "tracker": {
+          "kind": "not_observed"
+        },
+        "unit": "profile"
+      },
+      "change_granularity": {
+        "file_change_mode": {
+          "denominator_bucket": "1-4",
+          "kind": "observed",
+          "mixed_commits_bucket": "0",
+          "modify_existing_commits_bucket": "1-4",
+          "new_file_commits_bucket": "1-4",
+          "population_bucket": "1-4",
+          "sample_size_bucket": "1-4",
+          "unit": "commits",
+          "value_bucket": "1-4"
+        },
+        "files_changed": {
+          "kind": "not_observed",
+          "population_bucket": "1-4"
+        },
+        "kind": "observed",
+        "lines_changed": {
+          "kind": "not_observed",
+          "population_bucket": "1-4"
+        },
+        "population_bucket": "1-4",
+        "sample_size_bucket": "1-4",
+        "unit": "profile"
+      },
+      "rework": {
+        "analysis_scope": "repo",
+        "corrective_rework_rate": {
+          "corrective_commits_bucket": "0",
+          "kind": "observed",
+          "narrate_rate": false,
+          "population_bucket": "1-4",
+          "unit": "ratio",
+          "value_bucket": "00-10%"
+        },
+        "kind": "observed",
+        "line_rework": {
+          "kind": "not_observed"
+        },
+        "path_retouch_rate": {
+          "kind": "observed",
+          "population_bucket": "1-4",
+          "retouch_commits_bucket": "1-4",
+          "unit": "ratio",
+          "value_bucket": "60-70%"
+        },
+        "revert_rate": {
+          "kind": "observed",
+          "population_bucket": "1-4",
+          "reverts_bucket": "0",
+          "unit": "ratio",
+          "value_bucket": "00-10%"
+        },
+        "window_days_bucket": "20-99"
+      },
+      "event_observation": {
+        "kind": "not_observed"
+      },
+      "event_rhythm": {
+        "kind": "not_observed"
+      },
+      "tracker_lifecycle": {
+        "kind": "not_observed"
+      },
+      "experience": {
+        "kind": "not_observed"
+      },
+      "role_profile": {
+        "kind": "not_observed"
+      }
+    },
+    "coverage": {
+      "event_window": {
+        "kind": "not_observed",
+        "reason": "unregistered_reason"
+      },
+      "forge": {
+        "kind": "not_observed",
+        "provided": false,
+        "reason": "forge_export_not_provided"
+      },
+      "git": {
+        "kind": "observed",
+        "provided": true
+      },
+      "public_forge": {
+        "kind": "not_observed",
+        "reason": "public_evidence_not_provided"
+      },
+      "tracker": {
+        "kind": "not_observed",
+        "provided": false,
+        "reason": "tracker_export_not_provided"
+      },
+      "tracker_window": {
+        "kind": "not_observed",
+        "reason": "tracker_export_not_provided"
+      },
+      "window_alignment": {
+        "kind": "not_observed",
+        "reason": "event_window_not_provided"
+      }
+    },
+    "missingness": [
+      {
+        "path": "activity",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "attribution",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "change_granularity",
+        "kind": "not_observed",
+        "reason": "insufficient_population"
+      },
+      {
+        "path": "change_granularity",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "change_rhythm",
+        "kind": "not_observed",
+        "reason": "insufficient_population"
+      },
+      {
+        "path": "change_rhythm",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "context_profile",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "coordination_profile",
+        "kind": "not_observed",
+        "reason": "forge_export_not_provided"
+      },
+      {
+        "path": "coordination_profile",
+        "kind": "not_observed",
+        "reason": "insufficient_population"
+      },
+      {
+        "path": "coordination_profile",
+        "kind": "not_observed",
+        "reason": "tracker_export_not_provided"
+      },
+      {
+        "path": "coordination_profile",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "event_observation",
+        "kind": "not_observed",
+        "reason": "forge_export_not_provided"
+      },
+      {
+        "path": "event_rhythm",
+        "kind": "not_observed",
+        "reason": "forge_export_not_provided"
+      },
+      {
+        "path": "experience",
+        "kind": "not_observed",
+        "reason": "consenting_actor_required"
+      },
+      {
+        "path": "input_coverage",
+        "kind": "suppressed",
+        "reason": "unregistered_reason"
+      },
+      {
+        "path": "rework",
+        "kind": "not_observed",
+        "reason": "deferred_to_v0.6"
+      },
+      {
+        "path": "rework",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "role_profile",
+        "kind": "not_observed",
+        "reason": "consenting_actor_required"
+      },
+      {
+        "path": "surface_profile",
+        "kind": "not_observed",
+        "reason": "insufficient_population"
+      },
+      {
+        "path": "surface_profile",
+        "kind": "suppressed",
+        "reason": "unregistered_text"
+      },
+      {
+        "path": "tracker_lifecycle",
+        "kind": "not_observed",
+        "reason": "tracker_export_not_provided"
+      },
+      {
+        "path": "verification_profile",
+        "kind": "not_observed",
+        "reason": "no_test_framework_or_directory"
+      }
+    ]
+  }
+}

@@ -20,6 +20,7 @@ FALSIFIER = ROOT / "scripts" / "falsify_security.py"
 WORKFLOW = ROOT / ".github" / "workflows" / "validate.yml"
 SCHEMA = ROOT / "schemas" / "tep-contribution-v2-public.schema.json"
 PRODUCER_FIXTURES = ROOT / "tests" / "fixtures" / "grift-cli-v060-contract"
+PRODUCER_V112_FIXTURES = ROOT / "tests" / "fixtures" / "grift-cli-v112-contract"
 
 
 class ValidatorSecurityTests(unittest.TestCase):
@@ -333,6 +334,46 @@ class ValidatorSecurityTests(unittest.TestCase):
         result = self.run_payload(payload)
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("account linkage is unsupported", result.stdout)
+
+    def test_exact_grift_cli_v112_fixtures_pass_schema_and_intake(self) -> None:
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        for fixture_name in (
+            "aggregate.json",
+            "aggregate-with-match.json",
+            "named-public.json",
+        ):
+            with self.subTest(fixture=fixture_name):
+                raw = (PRODUCER_V112_FIXTURES / fixture_name).read_text(
+                    encoding="utf-8"
+                )
+                payload = json.loads(raw)
+                errors = sorted(
+                    validator.iter_errors(payload), key=lambda error: list(error.path)
+                )
+                self.assertEqual(errors, [], [error.message for error in errors])
+                result = self.run_intake(raw)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_observation_match_rejects_unregistered_values_and_judgment_keys(
+        self,
+    ) -> None:
+        base = json.loads(
+            (PRODUCER_V112_FIXTURES / "aggregate.json").read_text(encoding="utf-8")
+        )
+        for bad_val in ("awesome", "fit", 1, True):
+            with self.subTest(bad_val=bad_val):
+                payload = copy.deepcopy(base)
+                payload["data"]["observation_match"] = bad_val
+                result = self.run_payload(payload)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+
+        # Judgment key ("fit") must still be rejected
+        judgment = copy.deepcopy(base)
+        judgment["data"]["fit"] = "matches_practice"
+        result = self.run_payload(judgment)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
 
 
 if __name__ == "__main__":
