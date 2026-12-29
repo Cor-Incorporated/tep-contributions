@@ -29,7 +29,12 @@
       "if": {"properties": {"privacy_profile": {"const": "aggregate"}}},
       "then": {
         "properties": {
-          "transformation_spec_digest": {"const": "sha256:3e26e0a71411d954e8459b8ae09b14e4b9a6dd6e0433858b5042db0760425366"},
+          "transformation_spec_digest": {
+            "enum": [
+              "sha256:3e26e0a71411d954e8459b8ae09b14e4b9a6dd6e0433858b5042db0760425366",
+              "sha256:72d2285b646c64d74d40791d8cd7b7bd019bb1e496169bb590f98d04e3f371f7"
+            ]
+          },
           "policy": {"$ref": "#/$defs/aggregatePolicy"},
           "data": {"$ref": "#/$defs/aggregateData"}
         }
@@ -39,7 +44,12 @@
       "if": {"properties": {"privacy_profile": {"const": "named-public"}}},
       "then": {
         "properties": {
-          "transformation_spec_digest": {"const": "sha256:099512050e0d8208c931cfaa81369ec305a87846f6573e51bdcdbb625b88c6c6"},
+          "transformation_spec_digest": {
+            "enum": [
+              "sha256:099512050e0d8208c931cfaa81369ec305a87846f6573e51bdcdbb625b88c6c6",
+              "sha256:391e13f8ad8645e19b72c80e6492e48f42e353867f7a1d0e48e25807362e5738"
+            ]
+          },
           "policy": {"$ref": "#/$defs/namedPolicy"},
           "data": {"$ref": "#/$defs/namedData"}
         }
@@ -86,12 +96,14 @@
       "properties": {
         "activity": {"$ref": "#/$defs/bucketTree"},
         "attribution": {"$ref": "#/$defs/bucketTree"},
+        "change_granularity": {"$ref": "#/$defs/bucketTree"},
         "change_rhythm": {"$ref": "#/$defs/bucketTree"},
         "context_profile": {"$ref": "#/$defs/bucketTree"},
         "coordination_profile": {"$ref": "#/$defs/bucketTree"},
         "event_observation": {"$ref": "#/$defs/bucketTree"},
         "event_rhythm": {"$ref": "#/$defs/bucketTree"},
         "experience": {"$ref": "#/$defs/bucketTree"},
+        "rework": {"$ref": "#/$defs/bucketTree"},
         "role_lens": {"$ref": "#/$defs/bucketTree"},
         "role_profile": {"$ref": "#/$defs/bucketTree"},
         "surface_profile": {"$ref": "#/$defs/bucketTree"},
@@ -156,7 +168,10 @@
         },
         "measurements": {"$ref": "#/$defs/measurements"},
         "coverage": {"$ref": "#/$defs/coverage"},
-        "missingness": {"$ref": "#/$defs/missingness"}
+        "missingness": {"$ref": "#/$defs/missingness"},
+        "observation_match": {
+          "enum": ["matches_practice", "partial_mismatch", "team_workflow_driven"]
+        }
       }
     },
     "bucket": {
@@ -249,7 +264,10 @@
         "actors": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/namedActor"}},
         "measurements": {"$ref": "#/$defs/measurements"},
         "coverage": {"$ref": "#/$defs/coverage"},
-        "missingness": {"$ref": "#/$defs/missingness"}
+        "missingness": {"$ref": "#/$defs/missingness"},
+        "observation_match": {
+          "enum": ["matches_practice", "partial_mismatch", "team_workflow_driven"]
+        }
       }
     }
   }
